@@ -10,7 +10,25 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 1) do
+ActiveRecord::Schema[8.2].define(version: 2026_11_28_070315) do
+  create_table "solid_queue_batch_executions", force: :cascade do |t|
+    t.integer "job_id"
+    t.integer "batch_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["batch_id"], name: "index_solid_queue_batch_executions_on_batch_id"
+    t.index ["job_id"], name: "index_solid_queue_batch_executions_on_job_id"
+  end
+
+  create_table "solid_queue_batches", force: :cascade do |t|
+    t.string "on_finish"
+    t.string "on_success"
+    t.string "on_failure"
+    t.string "metadata"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "solid_queue_blocked_executions", force: :cascade do |t|
     t.string "concurrency_key", null: false
     t.datetime "created_at", null: false
