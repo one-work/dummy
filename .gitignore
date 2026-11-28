@@ -8,7 +8,8 @@ log/*
 tmp/*
 !/tmp/.keep
 
-db/migrate
+db/migrate/*
+!db/migrate/20250710133743_data_init.rb
 db/schema.rb
 
 public/fonts
